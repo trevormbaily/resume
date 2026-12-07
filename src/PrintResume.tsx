@@ -1,4 +1,4 @@
-import { education, profile, roles, rolesWithoutNovi, skillGroups } from '@/data/resume'
+import { education, profile, projects, roles, rolesWithoutNovi, skillGroups } from '@/data/resume'
 
 export interface PrintResumeProps {
   excludeNovi?: boolean
@@ -34,6 +34,27 @@ export function PrintResume({ excludeNovi = false }: PrintResumeProps) {
               <li key={group.label}>
                 <span className="skill-label">{group.label}:</span>{' '}
                 {group.items.join(', ')}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section>
+          <h2>Portfolio</h2>
+          <ul>
+            {projects.map((project) => (
+              <li key={project.name}>
+                <span className="skill-label">{project.name}</span>
+                {project.url ? (
+                  <>
+                    {' · '}
+                    <a href={project.url}>{project.urlLabel ?? project.url}</a>
+                  </>
+                ) : project.access ? (
+                  <> ({project.access.toLowerCase()})</>
+                ) : null}
+                {': '}
+                {project.summary}
               </li>
             ))}
           </ul>
