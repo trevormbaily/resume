@@ -2,7 +2,7 @@ import { ArrowUpRight, Mail } from 'lucide-react'
 
 import { HeroField } from '@/components/HeroField'
 import { Button } from '@/components/ui/button'
-import { education, profile, roles, skillGroups } from '@/data/resume'
+import { education, profile, projects, roles, skillGroups } from '@/data/resume'
 
 function SectionHeading({
   title,
@@ -52,9 +52,17 @@ export default function App() {
               <Button
                 size="lg"
                 className="bg-[var(--accent-signal)] text-white hover:bg-[var(--accent-signal-hover)]"
-                render={<a href="#experience" />}
+                render={<a href="#projects" />}
               >
                 See the work
+              </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                className="border-white/20 bg-transparent text-white hover:bg-white/8 hover:text-white"
+                render={<a href="#experience" />}
+              >
+                Experience
               </Button>
               <Button
                 size="lg"
@@ -147,6 +155,61 @@ export default function App() {
         <div className="h-px w-full bg-gradient-to-r from-transparent via-[var(--accent-signal)]/35 to-transparent" />
 
         <section
+          id="projects"
+          aria-labelledby="projects-title"
+          className="relative flex flex-col gap-8"
+        >
+          <SectionHeading
+            title="Portfolio"
+            titleId="projects-title"
+            description="Personal things I have built, mostly agents and fast demos that show what the tools can do instead of just talking about it."
+          />
+
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {projects.map((project) => (
+              <article
+                key={project.name}
+                className="flex flex-col gap-3 rounded-xl border border-border/80 bg-white/55 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-[2px] sm:p-5"
+              >
+                <h3 className="text-lg font-semibold tracking-tight sm:text-xl">
+                  {project.name}
+                </h3>
+                <p className="text-sm leading-relaxed text-muted-foreground sm:text-[0.95rem]">
+                  {project.summary}
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded border border-[#cfd6de] bg-[#f8fafb] px-2 py-0.5 text-[0.7rem] font-medium text-foreground/80"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                {project.url ? (
+                  <a
+                    className="mt-auto inline-flex items-center gap-1 text-sm font-medium text-[var(--accent-signal)] transition-colors hover:text-[var(--accent-signal-hover)]"
+                    href={project.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {project.urlLabel ?? project.url}
+                    <ArrowUpRight className="size-4" />
+                  </a>
+                ) : (
+                  <p className="mt-auto text-sm font-medium text-foreground/60">
+                    {project.access}
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <div className="h-px w-full bg-gradient-to-r from-transparent via-[var(--accent-signal)]/35 to-transparent" />
+
+        <section
           id="experience"
           aria-labelledby="experience-title"
           className="relative flex flex-col gap-10"
@@ -154,7 +217,7 @@ export default function App() {
           <SectionHeading
             title="Experience"
             titleId="experience-title"
-            description="Product work from the interface through services and deploy, with reviews and tests that hold up."
+            description="Production platform work plus AI enablement: I ship the systems, then teach people how to use the tools in their actual jobs."
           />
 
           <div className="flex flex-col gap-12">

@@ -8,9 +8,9 @@ export const profile = {
   resumeUrl: 'https://trevormbaily.github.io/resume/',
   resumeUrlLabel: 'trevormbaily.github.io/resume',
   headline:
-    'AI-native engineer shipping agentic development and production migrations. Cursor-driven full-stack rewrites, cloud agent environments, reusable skills and rules teammates use in production. Runs Grok Bot and multi-agent systems in production. Based in Omaha.',
+    'Senior software engineer who gets teams using AI in real work. I teach engineers and non-technical colleagues with tailored demos, run a multi-agent Grok Bot setup, and ship Cursor-driven production migrations and cloud agent environments. Based in Omaha.',
   support:
-    'React and Next.js through .NET BFFs to Java and Spring on Kubernetes. Migrated Classic ASP monolith to Next.js App Router using Cursor agents (OpenAPI contracts, behavior parity, stakeholder sync). Built cloud agent environments and skills/rules teammates adopted across company repos. Co-founded software consulting with HIPAA-aware healthcare delivery through beta and production. Contract-first APIs and test coverage that keep agent-assisted delivery reliable.',
+    'At Auction Technology Group I work on Proxibid technology-stack consolidation into ATG\'s shared platform, from React and Next.js through .NET BFFs to Java and Spring on Kubernetes. I migrated a Classic ASP frontend to Next.js App Router with Cursor agents, using OpenAPI contracts, behavior parity tests, and stakeholder sync. I have trained ATG engineers on my Grok Bot skills and rules, and I teach AI by showing working demos first, then looking at a person\'s real workflow. I also build fast public demos, including Grok Bot Arcade and lot-to-3d. Co-founded Novi Capitis, a software consulting practice, with Jordan Schall.',
 }
 
 export const skillGroups = [
@@ -22,6 +22,7 @@ export const skillGroups = [
       'TypeScript',
       'Vite',
       'Tailwind',
+      'Three.js',
       'Design systems',
     ],
   },
@@ -57,13 +58,14 @@ export const skillGroups = [
     ],
   },
   {
-    label: 'AI-assisted engineering / Personal agents',
+    label: 'AI enablement / agents',
     items: [
-      'Cloud Agent Automations',
+      'Teaching with tailored demos',
+      'Multi-agent Grok Bot',
+      'Cloud agent environments',
       'Cursor skills/rules',
       'MCP',
       'Agent workflows/loops',
-      'Grok Bot / daily life agents',
       'Knowledge graphs/tag libraries',
     ],
   },
@@ -94,9 +96,9 @@ export const roles: Role[] = [
       { title: 'Software Development Engineer', dates: 'May 2022 - Oct 2024' },
     ],
     bullets: [
-      'Migrated user-facing Classic ASP frontend (legacy monolith) to Next.js App Router + .NET BFF end-to-end using Cursor agents. Problem: brittle ASP with no contracts. Approach: OpenAPI-first contracts, behavior parity test suite, stakeholder sync cadence. Result: shipped migration with full parity and cleaner maintainability.',
-      'Built cloud agent environments and reusable Cursor skills/rules for company repos. Teammates now use these skills and rules in their agent workflows across the organization.',
-      'Run Grok Bot in production (multi-agent system proving agentic patterns in real-world use). Shipped Cloudflare AI workers.',
+      'Focused on Proxibid technology-stack consolidation into ATG\'s shared platform. Migrated the user-facing Classic ASP frontend to Next.js App Router and a .NET BFF end-to-end using Cursor agents. Problem: brittle ASP with no contracts. Approach: OpenAPI-first contracts, a behavior parity test suite, and a stakeholder sync cadence. Result: shipped the migration with full parity and cleaner maintainability.',
+      'Built cloud agent environments and reusable Cursor skills and rules for company repos. Teammates now use these skills and rules in their agent workflows across the organization.',
+      'Trained other ATG engineers on my Grok Bot skills and rules. I teach AI enablement by showing what the tools can do with demos tailored to the person\'s work, then looking at their actual workflow and staying available to re-explain with real examples.',
       'Own search and discovery: React/Next.js UI, .NET BFF, Java/Spring search services, Elasticsearch on Kubernetes. App Router migrations with behavior parity.',
       'Quality systems for AI-assisted development. Vitest-first testing, strategic Playwright coverage, minimum coverage gates.',
       'Earlier as SDE: shipped payments system ahead of schedule. Maintained Spring Boot microservices and legacy Java/ASP. Contributed components to TypeScript UI library.',
@@ -123,6 +125,58 @@ export const roles: Role[] = [
       'Moved dependency management from manual ANT builds to Maven, including security reviews and library upgrades.',
       'Built the consumer-facing web presence that helped grow exposure and support acquisition. Integrated JasperSoft and HighCharts for embedded reporting.',
     ],
+  },
+]
+
+export type Project = {
+  name: string
+  url?: string
+  urlLabel?: string
+  access?: string
+  summary: string
+  tags: string[]
+}
+
+export const projects: Project[] = [
+  {
+    name: 'Grok Bot Arcade',
+    url: 'https://grokbot-pitch.trevor-m-baily.workers.dev/#arcade',
+    urlLabel: 'grokbot-pitch.trevor-m-baily.workers.dev',
+    summary:
+      'A pitch site and arcade I built to teach Grok Bot use cases through games. It is how I show people what agents can do before we ever talk about their workflow.',
+    tags: ['Grok Bot', 'AI enablement', 'Cloudflare Workers'],
+  },
+  {
+    name: 'Fantasy Football Gameday Bot',
+    url: 'https://x.ai/bot/6B5IpmXkFTsx0mYCX724E',
+    urlLabel: 'x.ai/bot',
+    summary:
+      'A public Grok Bot template anyone can pick up: an ESPN fantasy hub across leagues with start/sit, trades, waivers, and scheduled gameday roster checks. It only alerts, never changes lineups, and setup never asks owners to paste ESPN cookies into chat.',
+    tags: ['Grok Bot template', 'Scheduled routines', 'Agent guardrails'],
+  },
+  {
+    name: 'lot-to-3d',
+    url: 'https://lot-to-3d.pages.dev',
+    urlLabel: 'lot-to-3d.pages.dev',
+    summary:
+      'Reconstructs 3D models from public Proxibid auction lot photos and shows them in a three.js viewer. A personal demo, not an ATG product, built on a non-commercial reconstruction license.',
+    tags: ['Three.js', '3D reconstruction', 'Cloudflare Pages'],
+  },
+  {
+    name: 'Retro Rumble',
+    url: 'https://retro-rumble.trevor-m-baily.workers.dev',
+    urlLabel: 'retro-rumble.trevor-m-baily.workers.dev',
+    summary:
+      'A quick multiplayer game for team retrospectives: drop wins, pains, and ideas, reveal, dot-vote, and export action items.',
+    tags: ['Multiplayer', 'Cloudflare Workers', 'Team tooling'],
+  },
+  {
+    name: 'This resume site',
+    url: 'https://github.com/trevormbaily/resume',
+    urlLabel: 'github.com/trevormbaily/resume',
+    summary:
+      'Vite, React, and Three.js resume with a generated print PDF, built and iterated with cloud agents.',
+    tags: ['React', 'Three.js', 'GitHub Pages'],
   },
 ]
 
